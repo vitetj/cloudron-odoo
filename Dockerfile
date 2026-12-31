@@ -24,7 +24,7 @@ RUN if command -v php >/dev/null || dpkg -l 'php*' 2>/dev/null | grep -q '^ii'; 
 #   https://github.com/odoo/odoo/archive/${ODOO_COMMIT}.tar.gz  (branch saas-20.1)
 #   https://github.com/odoo/design-themes/archive/${THEMES_COMMIT}.tar.gz  (website themes, branch saas-20.1)
 ARG ODOO_VERSION=saas-20.1
-ARG ODOO_COMMIT=d08735da858dfe7a2415e6d4be6f9fe192ee76cf
+ARG ODOO_COMMIT=6c0783a6597e19ecdbe060bb27e9b3a1f2f27abd
 ARG THEMES_COMMIT=11e7eb69879d3431f1164f6528299bb2c6dbd8a6
 COPY vendor/wkhtmltox.deb vendor/odoo.deb vendor/odoo-src.tar.gz vendor/odoo-themes.tar.gz /tmp/
 
@@ -35,7 +35,7 @@ RUN grep -rl 'packages.redis.io' /etc/apt/sources.list.d/ | xargs -r rm -f
 # wkhtmltopdf (patched Qt build used by the official Odoo image)
 RUN echo '967390a759707337b46d1c02452e2bb6b2dc6d59 /tmp/wkhtmltox.deb' | sha1sum -c - && \
     echo 'e548cc513e459921ec7a337c2d461446a995e06e /tmp/odoo.deb' | sha1sum -c - && \
-    echo '65bb89814707637eb371a7da66c90554cdceb93199b64daeed6f59a34d066727  /tmp/odoo-src.tar.gz' | sha256sum -c - && \
+    echo '33a34ed1641d2bced5dbb4ff3b0e3e1faa2029eaab777ba5f22bc1af5832126a  /tmp/odoo-src.tar.gz' | sha256sum -c - && \
     echo 'f0216ee588c938f7c5f5f5f301f99c6eef13ed7cd7ed8071d5960d1c6e1b0978  /tmp/odoo-themes.tar.gz' | sha256sum -c - && \
     apt-get update && \
     apt-get install -y --no-install-recommends /tmp/wkhtmltox.deb fonts-noto-cjk node-less python3-ldap && \
