@@ -1,6 +1,5 @@
-# cloudron/base 5.1.0 (Ubuntu 24.04) no longer ships PHP. 5.0.0 bundled PHP 8.3, vulnerable to the
-# unauthenticated RCEs CVE-2026-109618 / CVE-2026-109619 (CERT-EU 2026-018); Odoo does not need PHP.
-FROM cloudron/base:5.1.0@sha256:1c0666c9abe9e2090d33686826d4e97769b799124573118d41e0d7485135748e
+# cloudron/base 6.0 (Ubuntu 26.04) does not ship PHP, which Odoo does not need.
+FROM cloudron/base:6.0.3@sha256:ea744c8ea9444a4a04a5e73de8e9dff6e40c69f6c7d1992147e7674710d00979
 # Reference: https://github.com/odoo/docker/blob/master/20.0/Dockerfile
 #
 # Odoo 20.1 is published as the 'saas-20.1' branch only: there is no nightly .deb for it. The 20.0
@@ -30,7 +29,7 @@ COPY vendor/wkhtmltox.deb vendor/odoo.deb vendor/odoo-src.tar.gz vendor/odoo-the
 
 # The base image ships the Redis apt repository without its current signing key, which makes
 # 'apt-get update' fail. Nothing is installed from it, so drop the source.
-RUN grep -rl 'packages.redis.io' /etc/apt/sources.list.d/ | xargs -r rm -f
+RUN { grep -rl 'packages.redis.io' /etc/apt/sources.list.d/ || true; } | xargs -r rm -f
 
 # wkhtmltopdf (patched Qt build used by the official Odoo image)
 RUN echo '967390a759707337b46d1c02452e2bb6b2dc6d59 /tmp/wkhtmltox.deb' | sha1sum -c - && \

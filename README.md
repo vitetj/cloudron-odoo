@@ -3,7 +3,7 @@
 Run [Odoo 20.1](https://www.odoo.com/) on [Cloudron](https://cloudron.io). Fork of
 [njsubedi/cloudron-odoo](https://github.com/njsubedi/cloudron-odoo), upgraded from Odoo 15 to Odoo 20.1.
 
-- Base image `cloudron/base:5.1.0` (Ubuntu 24.04, no PHP), Odoo 20.1 from the pinned `saas-20.1` source on top of the
+- Base image `cloudron/base:6.0.3` (Ubuntu 26.04, no PHP), Odoo 20.1 from the pinned `saas-20.1` source on top of the
   official 20.0 nightly `.deb` (there is no 20.1 `.deb`), website themes from `odoo/design-themes`
 - Updating from 20.0: `migrate-modules.sql` moves the modules 20.1 renamed or merged, then all modules are updated.
   Community has no official migration, so back up first
