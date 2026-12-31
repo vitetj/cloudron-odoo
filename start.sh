@@ -86,7 +86,11 @@ if [[ "$db_ready" != "1" ]]; then
     echo "$release" > /app/data/.odoo_release
 elif [[ "$(cat /app/data/.odoo_release 2>/dev/null || true)" != "$release" ]]; then
     echo "=> Odoo release changed, updating modules"
-    $ODOO -c "$CONF" -u all --no-http --stop-after-init
+    # Community has no migration scripts: read view archs from the new files (--dev=xml), otherwise
+    # views still stored from the old release fail validation on fields that no longer exist
+    PGPASSWORD="$CLOUDRON_POSTGRESQL_PASSWORD" psql -h "$CLOUDRON_POSTGRESQL_HOST" -p "$CLOUDRON_POSTGRESQL_PORT" \
+        -U "$CLOUDRON_POSTGRESQL_USERNAME" -d "$CLOUDRON_POSTGRESQL_DATABASE" -v ON_ERROR_STOP=1 -q -f /app/pkg/migrate-modules.sql
+    $ODOO -c "$CONF" -u all --dev=xml --no-http --stop-after-init
     echo "$release" > /app/data/.odoo_release
 fi
 
