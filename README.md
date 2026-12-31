@@ -1,9 +1,12 @@
 ## What
 
-Run [Odoo 20](https://www.odoo.com/) on [Cloudron](https://cloudron.io). Fork of
-[njsubedi/cloudron-odoo](https://github.com/njsubedi/cloudron-odoo), upgraded from Odoo 15 to Odoo 20.
+Run [Odoo 20.1](https://www.odoo.com/) on [Cloudron](https://cloudron.io). Fork of
+[njsubedi/cloudron-odoo](https://github.com/njsubedi/cloudron-odoo), upgraded from Odoo 15 to Odoo 20.1.
 
-- Base image `cloudron/base:5.1.0` (Ubuntu 24.04, no PHP), Odoo installed from the official nightly `.deb`
+- Base image `cloudron/base:5.1.0` (Ubuntu 24.04, no PHP), Odoo 20.1 from the pinned `saas-20.1` source on top of the
+  official 20.0 nightly `.deb` (there is no 20.1 `.deb`), website themes from `odoo/design-themes`
+- Updating from 20.0: `migrate-modules.sql` moves the modules 20.1 renamed or merged, then all modules are updated.
+  Community has no official migration, so back up first
 - PostgreSQL, sendmail, recvmail and LDAP addons wired in through the Odoo ORM (`configure.py`) on every start
 - Live chat / bus served on `/websocket`
 - Custom modules: drop them in `/app/data/extra-addons`, then restart the app
@@ -24,7 +27,7 @@ Needs the `cloudron` CLI 9.x (`npm install -g cloudron`), Docker and a Docker Hu
 The image targets `linux/amd64`, so build with `buildx` on Apple Silicon.
 
 ```bash
-./dev-scripts/fetch-debs.sh                      # .debs go to vendor/ (SHA1 checked during the build)
+./dev-scripts/fetch-debs.sh                      # .debs and source go to vendor/ (checksums checked during the build)
 version=$(python3 -c 'import json;print(json.load(open("CloudronManifest.json"))["version"])')
 docker buildx build --platform linux/amd64 --push -t docker.io/vitetj/odoo:$version .
 cloudron versions add --image docker.io/vitetj/odoo:$version   # appends the build to CloudronVersions.json
